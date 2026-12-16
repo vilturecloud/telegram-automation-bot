@@ -1,25 +1,58 @@
 {
   "welcome": "🤖 {bot_name}\n━━━━━━━━━━━━━━━━━━━━\n\nSelamat datang, Owner!\n\n🟢 Status: Aktif\n🔒 Akses: Privat\n🌐 Bahasa: Indonesia\n\nPerintah:\n/start - Mulai bot\n/ping - Cek koneksi\n/language - Pengaturan bahasa",
-
   "ping": "🟢 Pong!\n\nBot aktif dan berjalan dengan baik.",
-
   "language_menu": "🌐 Pengaturan Bahasa\n━━━━━━━━━━━━━━━━━━━━\n\nSilakan pilih bahasa yang ingin digunakan.\n\nBahasa saat ini: Indonesia",
-
   "language_saved": "✅ Bahasa berhasil diubah.",
-
   "settings": "Pengaturan",
-
   "back": "Kembali",
-
   "cancel": "Batal",
-
   "success": "Berhasil",
-
   "error": "Terjadi kesalahan.",
-
   "access_denied": "Akses ditolak.",
-
   "loading": "Memuat...",
-
-  "confirm": "Konfirmasi"
+  "confirm": "Konfirmasi",
+  "menu_home": "🤖 {bot_name}\n━━━━━━━━━━━━━━━━━━━━\n\nPUSAT KONTROL\n\nSelamat datang, Owner.\n\n🟢 Status: Aktif\n🔒 Akses: Privat\n🌐 Bahasa: Indonesia\n\nPilih modul untuk melanjutkan.",
+  "menu_reply": "💬 Balasan Otomatis",
+  "menu_send": "📨 Kirim Pesan",
+  "menu_scheduler": "📅 Penjadwalan",
+  "menu_notification": "🔔 Notifikasi",
+  "menu_templates": "📝 Template Pesan",
+  "menu_broadcast": "📢 Broadcast",
+  "menu_destinations": "👥 Grup & Channel",
+  "menu_logs": "📊 Riwayat Aktivitas",
+  "menu_settings": "⚙️ Pengaturan",
+  "menu_language": "🌐 Bahasa",
+  "menu_back": "↩ Kembali",
+  "page_reply": "Kelola aturan balasan otomatis berdasarkan keyword.",
+  "page_send": "Kirim pesan ke tujuan yang terdaftar.",
+  "page_scheduler": "Kelola pesan terjadwal dan berulang.",
+  "page_notification": "Kelola pemicu dan notifikasi otomatis.",
+  "page_templates": "Simpan dan kelola template pesan.",
+  "page_broadcast": "Kirim pesan ke beberapa tujuan yang diizinkan.",
+  "page_destinations": "Kelola grup, channel, dan tujuan pengiriman.",
+  "page_logs": "Lihat aktivitas dan riwayat pengiriman.",
+  "page_settings": "Kelola preferensi bot.",
+  "module_pending": "🚧 Modul ini masih dalam pengembangan.",
+  "invalid_menu": "Menu tidak tersedia.",
+  "tpl_title": "📝 Template Pesan",
+  "tpl_total": "Total template: {total}",
+  "tpl_empty": "Belum ada template.",
+  "tpl_create": "➕ Buat Template",
+  "tpl_edit": "✏️ Edit",
+  "tpl_delete": "🗑 Hapus",
+  "tpl_preview": "👁 Preview",
+  "tpl_name_prompt": "Masukkan nama template (maksimal 60 karakter).",
+  "tpl_body_prompt": "Masukkan isi pesan (maksimal 2500 karakter).\n\nVariabel:\n{{name}}, {{date}}, {{time}}, {{day}}, {{year}}",
+  "tpl_invalid_name": "Nama template harus berisi 1–60 karakter.",
+  "tpl_invalid_body": "Isi pesan harus berisi 1–2500 karakter.",
+  "tpl_saved": "✅ Template berhasil disimpan.",
+  "tpl_deleted": "✅ Template berhasil dihapus.",
+  "tpl_missing": "Template tidak ditemukan.",
+  "tpl_duplicate": "Nama template sudah digunakan. Masukkan nama lain.",
+  "tpl_delete_confirm": "Hapus template {name} secara permanen?",
+  "tpl_confirm": "Ya, hapus",
+  "tpl_cancel": "Batal",
+  "tpl_previous": "Sebelumnya",
+  "tpl_next": "Berikutnya",
+  "tpl_cancelled": "Pembuatan atau pengeditan template dibatalkan."
 }

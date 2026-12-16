@@ -6,6 +6,7 @@ from aiogram.types import (
 
 def language_keyboard(
     current_language: str,
+    back_label: str,
 ) -> InlineKeyboardMarkup:
 
     indonesia = "🇮🇩 Indonesia"
@@ -24,11 +25,16 @@ def language_keyboard(
                     text=indonesia,
                     callback_data="language:id",
                 ),
-
                 InlineKeyboardButton(
                     text=english,
                     callback_data="language:en",
                 ),
-            ]
+            ],
+            [
+                InlineKeyboardButton(
+                    text=back_label,
+                    callback_data="menu:settings",
+                )
+            ],
         ]
     )

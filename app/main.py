@@ -9,7 +9,15 @@ from aiogram import (
 
 from aiogram.types import BotCommand
 
+from aiogram.fsm.storage.memory import (
+    SimpleEventIsolation,
+)
+
 from app.core.config import load_config
+
+from app.core.database import (
+    initialize_database,
+)
 
 from app.handlers.start import (
     router as start_router,
@@ -19,8 +27,20 @@ from app.handlers.language import (
     router as language_router,
 )
 
+from app.handlers.menu import (
+    router as menu_router,
+)
+
+from app.handlers.templates import (
+    router as templates_router,
+)
+
 from app.repositories.settings_repository import (
     SettingsRepository,
+)
+
+from app.repositories.template_repository import (
+    TemplateRepository,
 )
 
 from app.services.language_service import (
@@ -30,21 +50,40 @@ from app.services.language_service import (
 
 async def main():
 
+    # Configuration
+
     config = load_config()
 
-    repository = SettingsRepository()
+    # Central Database
+
+    initialize_database()
+
+    # Repositories
+
+    settings_repository = SettingsRepository()
+
+    template_repository = TemplateRepository()
+
+    # Services
 
     i18n = LanguageService(
-        repository=repository,
+        repository=settings_repository,
         default_language=config.default_language,
     )
 
-    dispatcher = Dispatcher()
+    # Dispatcher
+
+    dispatcher = Dispatcher(
+        events_isolation=SimpleEventIsolation()
+    )
 
     # Dependency Injection
 
     dispatcher["config"] = config
     dispatcher["i18n"] = i18n
+    dispatcher["template_repository"] = (
+        template_repository
+    )
 
     # Private Message Security
 
@@ -70,6 +109,19 @@ async def main():
         language_router
     )
 
+    # Template router must be registered
+    # before the general menu router.
+
+    dispatcher.include_router(
+        templates_router
+    )
+
+    dispatcher.include_router(
+        menu_router
+    )
+
+    # Initialize Bot
+
     async with Bot(
         token=config.bot_token
     ) as bot:
@@ -81,15 +133,25 @@ async def main():
                 command="start",
                 description="Start bot",
             ),
-
+            BotCommand(
+                command="menu",
+                description="Open control center",
+            ),
+            BotCommand(
+                command="templates",
+                description="Manage message templates",
+            ),
+            BotCommand(
+                command="language",
+                description="Change language",
+            ),
             BotCommand(
                 command="ping",
                 description="Check connection",
             ),
-
             BotCommand(
-                command="language",
-                description="Change language",
+                command="cancel",
+                description="Cancel current operation",
             ),
         ])
 
@@ -100,7 +162,9 @@ async def main():
 
         logging.info("Access mode: Private")
         logging.info("Language system: ID / EN")
-        logging.info("SQLite database: Ready")
+        logging.info("Navigation system: Ready")
+        logging.info("Central database: Ready")
+        logging.info("Template system: Ready")
 
         await dispatcher.start_polling(
             bot,

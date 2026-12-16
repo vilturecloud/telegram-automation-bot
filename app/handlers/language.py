@@ -2,6 +2,8 @@ from aiogram import F, Router
 
 from aiogram.filters import Command
 
+from aiogram.fsm.context import FSMContext
+
 from aiogram.types import (
     CallbackQuery,
     Message,
@@ -23,7 +25,12 @@ router = Router(name="language")
 async def language_handler(
     message: Message,
     i18n: LanguageService,
+    state: FSMContext,
 ):
+
+    # Reset active form state
+
+    await state.clear()
 
     if not message.from_user:
         return
@@ -37,9 +44,12 @@ async def language_handler(
             "language_menu",
             language,
         ),
-
         reply_markup=language_keyboard(
-            language
+            language,
+            i18n.translate(
+                "menu_back",
+                language,
+            ),
         ),
     )
 
@@ -53,7 +63,12 @@ async def language_handler(
 async def change_language_handler(
     callback: CallbackQuery,
     i18n: LanguageService,
+    state: FSMContext,
 ):
+
+    # Reset active form state
+
+    await state.clear()
 
     if not callback.data:
         await callback.answer()
@@ -81,7 +96,11 @@ async def change_language_handler(
         )
 
         keyboard = language_keyboard(
-            language
+            language,
+            i18n.translate(
+                "menu_back",
+                language,
+            ),
         )
 
         if (
