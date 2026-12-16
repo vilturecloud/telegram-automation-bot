@@ -69,3 +69,44 @@ def initialize_database():
             )
             VALUES (1)
         """)
+        def initialize_reply_database():
+
+    with database_connection() as connection:
+
+        connection.execute("""
+            CREATE TABLE IF NOT EXISTS auto_reply_settings (
+                owner_id INTEGER PRIMARY KEY,
+                enabled INTEGER NOT NULL DEFAULT 0
+            )
+        """)
+
+        connection.execute("""
+            CREATE TABLE IF NOT EXISTS auto_reply_rules (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+
+                owner_id INTEGER NOT NULL,
+
+                keywords TEXT NOT NULL,
+
+                match_mode TEXT NOT NULL DEFAULT 'contains',
+
+                template_id INTEGER NOT NULL,
+
+                priority INTEGER NOT NULL DEFAULT 50,
+
+                cooldown INTEGER NOT NULL DEFAULT 5,
+
+                enabled INTEGER NOT NULL DEFAULT 1,
+
+                created_at TEXT DEFAULT CURRENT_TIMESTAMP,
+
+                updated_at TEXT DEFAULT CURRENT_TIMESTAMP
+            )
+        """)
+
+        connection.execute("""
+            INSERT OR IGNORE INTO schema_migrations (
+                version
+            )
+            VALUES (2)
+        """)
