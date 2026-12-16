@@ -1,0 +1,25 @@
+{
+  "welcome": "🤖 {bot_name}\n━━━━━━━━━━━━━━━━━━━━\n\nWelcome, Owner!\n\n🟢 Status: Active\n🔒 Access: Private\n🌐 Language: English\n\nCommands:\n/start - Start bot\n/ping - Check connection\n/language - Language settings",
+
+  "ping": "🟢 Pong!\n\nThe bot is active and responding.",
+
+  "language_menu": "🌐 Language Settings\n━━━━━━━━━━━━━━━━━━━━\n\nPlease select your preferred language.\n\nCurrent language: English",
+
+  "language_saved": "✅ Language changed successfully.",
+
+  "settings": "Settings",
+
+  "back": "Back",
+
+  "cancel": "Cancel",
+
+  "success": "Success",
+
+  "error": "An error occurred.",
+
+  "access_denied": "Access denied.",
+
+  "loading": "Loading...",
+
+  "confirm": "Confirm"
+}

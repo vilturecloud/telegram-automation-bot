@@ -1,0 +1,25 @@
+{
+  "welcome": "🤖 {bot_name}\n━━━━━━━━━━━━━━━━━━━━\n\nSelamat datang, Owner!\n\n🟢 Status: Aktif\n🔒 Akses: Privat\n🌐 Bahasa: Indonesia\n\nPerintah:\n/start - Mulai bot\n/ping - Cek koneksi\n/language - Pengaturan bahasa",
+
+  "ping": "🟢 Pong!\n\nBot aktif dan berjalan dengan baik.",
+
+  "language_menu": "🌐 Pengaturan Bahasa\n━━━━━━━━━━━━━━━━━━━━\n\nSilakan pilih bahasa yang ingin digunakan.\n\nBahasa saat ini: Indonesia",
+
+  "language_saved": "✅ Bahasa berhasil diubah.",
+
+  "settings": "Pengaturan",
+
+  "back": "Kembali",
+
+  "cancel": "Batal",
+
+  "success": "Berhasil",
+
+  "error": "Terjadi kesalahan.",
+
+  "access_denied": "Akses ditolak.",
+
+  "loading": "Memuat...",
+
+  "confirm": "Konfirmasi"
+}
