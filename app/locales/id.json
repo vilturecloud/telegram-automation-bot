@@ -85,5 +85,15 @@
   "ar_exact": "Exact Match",
   "ar_contains": "Contains Match",
   "ar_starts": "Starts With",
-  "ar_cancelled": "Pembuatan atau pengeditan aturan dibatalkan."
+  "ar_cancelled": "Pembuatan atau pengeditan aturan dibatalkan.",
+  "ub_menu": "👤 Userbot",
+  "ub_title": "👤 USERBOT CONTROL CENTER",
+  "ub_refresh": "🔄 Perbarui Status",
+  "ub_authorized": "🟢 Session terautentikasi\n🟢 Owner terverifikasi\n🟢 Koneksi berhasil diverifikasi",
+  "ub_disabled": "🔴 Userbot dinonaktifkan.",
+  "ub_missing": "⚠️ File session belum tersedia.",
+  "ub_unauthorized": "⚠️ Session tidak terautentikasi.",
+  "ub_mismatch": "🔴 Akun tidak cocok dengan Owner ID.",
+  "ub_error": "⚠️ Terjadi masalah koneksi Userbot.",
+  "ub_info": "Protokol: MTProto\nAutomasi Grup: Nonaktif"
 }

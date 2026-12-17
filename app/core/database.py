@@ -27,6 +27,10 @@ def database_connection():
             yield connection
 
 
+# =====================================
+# DATABASE MIGRATION VERSION 1
+# =====================================
+
 def initialize_database():
 
     with database_connection() as connection:
@@ -69,13 +73,20 @@ def initialize_database():
             )
             VALUES (1)
         """)
-        def initialize_reply_database():
+
+
+# =====================================
+# DATABASE MIGRATION VERSION 2
+# =====================================
+
+def initialize_reply_database():
 
     with database_connection() as connection:
 
         connection.execute("""
             CREATE TABLE IF NOT EXISTS auto_reply_settings (
                 owner_id INTEGER PRIMARY KEY,
+
                 enabled INTEGER NOT NULL DEFAULT 0
             )
         """)

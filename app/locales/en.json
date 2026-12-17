@@ -85,5 +85,15 @@
   "ar_exact": "Exact Match",
   "ar_contains": "Contains Match",
   "ar_starts": "Starts With",
-  "ar_cancelled": "Rule creation or editing cancelled."
+  "ar_cancelled": "Rule creation or editing cancelled.",
+  "ub_menu": "👤 Userbot",
+  "ub_title": "👤 USERBOT CONTROL CENTER",
+  "ub_refresh": "🔄 Refresh Status",
+  "ub_authorized": "🟢 Session authorized\n🟢 Owner verified\n🟢 Connection verified",
+  "ub_disabled": "🔴 Userbot is disabled.",
+  "ub_missing": "⚠️ Session file is missing.",
+  "ub_unauthorized": "⚠️ Session is not authorized.",
+  "ub_mismatch": "🔴 Account does not match Owner ID.",
+  "ub_error": "⚠️ Userbot connection failed.",
+  "ub_info": "Protocol: MTProto\nGroup Automation: Disabled"
 }

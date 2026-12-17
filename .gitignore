@@ -28,3 +28,8 @@ logs/
 # OS
 .DS_Store
 Thumbs.db
+# Telegram Userbot
+data/sessions/
+*.session
+*.session-*
+*.session.*
